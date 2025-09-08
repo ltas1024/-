@@ -4,8 +4,8 @@ import { ActionRowBuilder, BaseInteraction, BaseMessageOptions, ButtonBuilder, B
 
 export class CommandContext {
     public additionalArgs = new Collection<string, any>();
-    public channel: TextBasedChannel | null = this.context.channel;
-    public guild = this.context.guild;
+    public channel: TextBasedChannel | null;
+    public guild;
 
     public constructor(
         public readonly context:
@@ -15,7 +15,10 @@ export class CommandContext {
             | Message
             | StringSelectMenuInteraction,
         public args: string[] = []
-    ) { }
+    ) {
+        this.channel = this.context.channel;
+        this.guild = this.context.guild;
+    }
 
     public async deferReply(): Promise<InteractionResponse | undefined> {
         if (this.isInteraction()) {

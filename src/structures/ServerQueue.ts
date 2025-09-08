@@ -12,12 +12,12 @@ import { TextChannel, Snowflake } from "discord.js";
 const nonEnum = { enumerable: false };
 
 export class ServerQueue {
-    public stayInVC = this.textChannel.client.config.stayInVCAfterFinished;
+    public stayInVC: boolean;
     public readonly player: AudioPlayer = createAudioPlayer();
     public connection: VoiceConnection | null = null;
     public dcTimeout: NodeJS.Timeout | null = null;
     public timeout: NodeJS.Timeout | null = null;
-    public readonly songs = new SongManager(this.client, this.textChannel.guild);
+    public readonly songs: SongManager;
     public loopMode: LoopMode = "OFF";
     public shuffle = false;
     public filters: Partial<Record<keyof typeof filterArgs, boolean>> = {};
@@ -28,6 +28,8 @@ export class ServerQueue {
     private _volume = 100;
 
     public constructor(public readonly textChannel: TextChannel) {
+        this.stayInVC = this.textChannel.client.config.stayInVCAfterFinished;
+        this.songs = new SongManager(this.client, this.textChannel.guild);
         Object.defineProperties(this, {
             _skipVoters: nonEnum,
             _lastMusicMsg: nonEnum,
